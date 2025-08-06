@@ -1,7 +1,8 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
-import connectDB from './config/db';
+import connectDB from './config/db.js';
+import noteRoutes from "./routes/note.routes.js";
 
 dotenv.config();
 
@@ -17,6 +18,9 @@ app.use(cors())
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({extended:true}))
+
+// Routes
+app.use("/api/notes", noteRoutes);
 
 // Test route
 app.get('/', (req, res) => {
